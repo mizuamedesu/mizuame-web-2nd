@@ -2,7 +2,7 @@
 title: "詳細プロフィール"
 description: "佐藤 良 / みずあめのプロフィール、経歴、登壇、スキル、制作物まとめ。"
 createdDate: 2025-08-13T12:56:10.133Z
-updatedDate: 2026-06-12T10:40:54.278Z
+updatedDate: 2026-12-12
 heroImage: "/profile/mizuame-profile.webp"
 ---
 
@@ -10,9 +10,11 @@ heroImage: "/profile/mizuame-profile.webp"
 
 ![佐藤 良 / みずあめ](/profile/mizuame-profile.webp)
 
-写真はmasebbにとってもらいました(https://x.com/bb_mase)
+写真は[masebb](https://x.com/bb_mase)に撮ってもらいました。
 
-高校生の頃から個人事業主として、主にUnrealEngineのゲームクライアントエンジニアをやっています。サーバー/ネットワーク/クラウドにも知見があり、最近はK8s x UnrealEngineがマイブームです。筑波大CS専攻。興味あることは割と何でもやります。映像畑出身なので、Adobe系が一通り扱えます。
+高校生の頃に個人でゲーム開発の仕事を始めました。法人化した今も、ソフトウェアエンジニアとして主にUnreal Engineでゲームクライアントを開発しています。サーバーやネットワーク、クラウドも好きで、最近のマイブームはKubernetesでUnreal Engineのゲームサーバーを動かすことです。
+
+興味あることは割と何でもやります。映像畑出身なので、Adobe系が一通り扱えます。
 猫(もふもふ)と甘いものとMoeが好きなのでパフェとかアフヌンに誘ってくれたらほいほいついていきます。
 
 * 名前 : 佐藤 良
@@ -21,7 +23,7 @@ heroImage: "/profile/mizuame-profile.webp"
 * 経歴
   * 2018年4月~2024年3月 東京都立南多摩中等教育学校
   * 2024年4月~**現在** 筑波大学情報学群情報科学類(現在B3,coins24AC)
-* 個人事業主(インボイス未登録)/屋号:みずあめクリエイト
+* [株式会社VOLQUBIT（VOLQUBIT Inc.）](https://volqubit.com/) 代表・CEO
 * https://mizuame.works
 * https://mizuame.app
 * https://github.com/mizuamedesu
@@ -33,6 +35,10 @@ heroImage: "/profile/mizuame-profile.webp"
 * https://kiiteru.mizuame.app/u/mizuame
 
 ## Works
+
+[VOLQUBITの主な事業](https://volqubit.com/services/)は、ゲームやWebアプリの開発、クラウド基盤の構築、ゲームのセキュリティ対策です。
+
+### これまでの仕事・研究
 
 * 株式会社TOKYO CREATIONが作成/運営するSector Sevenの技術協力@2022/10(UEエンジニア)
 * 非公開業務委託2社(UEプロジェクト受託開発など)@2023/01~2025/03
@@ -261,8 +267,9 @@ https://hscat.org/
 
 ## コンタクト
 
-* メールアドレス hello{at}mizuame.works
-* Twitter @mizuameisgod
+お仕事のご相談は[株式会社VOLQUBITの窓口](https://volqubit.com/contact/)（[contact@volqubit.com](mailto:contact@volqubit.com)）へお願いします。
+
+個人宛のご連絡は [hello@mizuame.works](mailto:hello@mizuame.works) または [X（@mizuameisgod）](https://x.com/mizuameisgod) へどうぞ。
 
 ## その他
 
