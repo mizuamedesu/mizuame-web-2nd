@@ -65,11 +65,11 @@ export async function getStaticPaths() {
   }
 }
 
-const { slug } = Astro.params;
 const { filename, title } = Astro.props;
 ---
 
 <Layout title={`スライド: ${title}`} description={`${title}のスライド表示`}>
+  <script slot="head" is:inline defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <main>
     <div class="slide-header">
       <a href="/slides" class="back-link">← スライド一覧に戻る</a>
@@ -423,8 +423,8 @@ const { filename, title } = Astro.props;
   }
 </style>
 
-<script define:vars={{ slug, filename }}>
-  document.addEventListener("DOMContentLoaded", async () => {
+<script define:vars={{ filename }}>
+  document.addEventListener("DOMContentLoaded", () => {
     // PDF.js はCDNから読み込み済み（グローバルのpdfjsLibを使用）
     if (typeof pdfjsLib === "undefined") {
       console.error("PDF.js が読み込まれていません");

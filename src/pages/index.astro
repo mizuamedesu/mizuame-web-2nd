@@ -586,8 +586,6 @@ const banners = [
           const yPos = scrollY * speed;
           if (element.closest(".camera-backdrop")) {
             element.style.setProperty("--parallax-y", `${yPos}px`);
-          } else if (element.classList.contains("hero-bg-text")) {
-            element.style.setProperty("--parallax-y", `${yPos}px`);
           } else {
             element.style.transform = `translateY(${yPos}px)`;
           }
@@ -678,18 +676,6 @@ const banners = [
           const element = el as HTMLElement;
           element.style.transform =
             "perspective(1000px) rotateX(0) rotateY(0) scale(1)";
-        });
-      });
-
-      // ストロークアニメーション初期化
-      document.fonts.ready.then(() => {
-        const strokeTexts = document.querySelectorAll(".char-stroke-text");
-        strokeTexts.forEach((text) => {
-          const svgText = text as SVGTextElement;
-          // 日本語文字は複雑なので大きめの値を使用
-          const length = 2000;
-          svgText.style.strokeDasharray = `${length}`;
-          svgText.style.strokeDashoffset = `${length}`;
         });
       });
     </script>

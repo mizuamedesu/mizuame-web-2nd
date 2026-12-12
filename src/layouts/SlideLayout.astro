@@ -15,8 +15,7 @@ const { title, description } = Astro.props;
 <html lang="ja">
   <head>
     <BaseHead title={title} description={description} />
-    <!-- PDF.js を CDN から読み込み -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <slot name="head" />
   </head>
   <body>
     <main>

@@ -3,7 +3,6 @@ import type { CollectionEntry } from "astro:content";
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import FormattedDate from "../components/FormattedDate.astro";
-import AudioPlayer from "../components/AudioPlayer.astro";
 import BlogToggleBar from "../components/BlogToggleBar.astro";
 import "../styles/blog-theme.css";
 
@@ -227,10 +226,7 @@ const backUrl = lang === 'en' ? '/blog/en/' : '/blog/';
 						<h1>{title}</h1>
 						<hr />
 					</div>
-					
-					<!-- 音声プレーヤーを記事タイトル直後に配置 -->
-					{slug && <AudioPlayer articleSlug={slug} title={title} />}
-					
+
 					<slot />
 				</div>
 			</article>

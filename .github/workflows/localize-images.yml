@@ -1,8 +1,7 @@
-# .github/workflows/localize-images.yml
 name: Localize External Images
 
 on:
-  workflow_dispatch: 
+  workflow_dispatch:
 
 jobs:
   localize-images:
@@ -17,16 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
-
-      - name: Create blog-content-img base directory
-        run: |
-          mkdir -p public/blog-content-img
-
-      - name: Install dependencies
-        run: |
-          npm init -y
-          npm install axios crypto
+          node-version: '24'
 
       - name: Run image localization
         run: node localize-images.js
@@ -45,7 +35,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add .
+          git add src/content/blog public/blog-content-img
           git commit -m "Localize external images in blog posts
 
           - Downloaded external images to public/blog-content-img/

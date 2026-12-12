@@ -1,8 +1,8 @@
-import fs from 'fs/promises';
-import path from 'path';
-import axios from 'axios';
-import crypto from 'crypto';
-import { createWriteStream } from 'fs';
+import { createHash } from 'node:crypto';
+import { createWriteStream } from 'node:fs';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { pipeline } from 'node:stream/promises';
 
 const BLOG_DIR = 'src/content/blog';
 const IMAGE_BASE_DIR = 'public/blog-content-img';
@@ -14,24 +14,16 @@ const IMAGE_URL_PATTERN = /!\[([^\]]*)\]\((https?:\/\/[^\s\)]+\.(?:png|jpg|jpeg|
 async function downloadImage(url, filepath) {
   try {
     console.log(`Downloading: ${url}`);
-    const response = await axios({
-      method: 'GET',
-      url: url,
-      responseType: 'stream',
-      timeout: 30000,
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(30000),
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
       }
     });
-
-    const writer = createWriteStream(filepath);
-    response.data.pipe(writer);
-
-    await new Promise((resolve, reject) => {
-      writer.on('finish', resolve);
-      writer.on('error', reject);
-      response.data.on('error', reject);
-    });
+    if (!response.ok || !response.body) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    await pipeline(response.body, createWriteStream(filepath));
   } catch (error) {
     console.error(`Failed to download ${url}:`, error.message);
     // 途中まで書き込まれたファイルは次回の存在チェックを誤らせるので消す
@@ -46,7 +38,7 @@ function generateFilename(url, index) {
   const extension = urlParts[urlParts.length - 1].split('?')[0];
   
   // URLからユニークなハッシュを生成
-  const hash = crypto.createHash('md5').update(url).digest('hex').substring(0, 12);
+  const hash = createHash('md5').update(url).digest('hex').substring(0, 12);
   
   return `image-${index + 1}-${hash}.${extension}`;
 }

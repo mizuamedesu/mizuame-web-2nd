@@ -4,31 +4,17 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/generate-ogp-cache.mjs && astro build",
+    "build": "npm run generate-ogp && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "generate-thumbnails": "node scripts/generate-thumbnails.js",
     "generate-ogp": "node scripts/generate-ogp-cache.mjs"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.0.7",
     "@astrojs/rss": "^4.0.11",
     "@astrojs/sitemap": "^3.2.1",
-    "@pixiv/three-vrm": "^3.3.4",
-    "@pixiv/three-vrm-animation": "^3.3.4",
-    "astro": "^5.1.10",
-    "axios": "^1.19.0",
-    "crypto": "^1.0.1",
-    "pdfjs-dist": "^5.3.93",
-    "three": "^0.172.0"
-  },
-  "devDependencies": {
-    "@types/chart.js": "^2.9.41",
-    "@types/three": "^0.172.0"
+    "astro": "^5.1.10"
   },
   "description": "[サイト](https://mizuame.works/)",
-  "main": "index.js",
-  "keywords": [],
-  "author": "",
   "license": "ISC"
 }

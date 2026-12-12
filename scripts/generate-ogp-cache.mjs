@@ -20,7 +20,10 @@ const UA = 'Mozilla/5.0 (compatible; MizuameOGPBot/1.0)';
 
 function extractStandaloneUrls(markdown) {
   const urls = [];
-  const body = markdown.replace(/^---[\s\S]*?---/, '');
+  // コード例の URL はリンクカードにならないため、取得対象から外す。
+  const body = markdown
+    .replace(/^---[\s\S]*?---/, '')
+    .replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*\r?$/gm, '');
   for (const line of body.split('\n')) {
     const trimmed = line.trim();
     if (/^https?:\/\/\S+$/.test(trimmed)) urls.push(trimmed);

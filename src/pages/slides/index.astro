@@ -7,8 +7,6 @@ import Layout from "../../layouts/SlideLayout.astro";
 
 interface Slide {
   name: string;
-  filename: string;
-  path: string;
   displayTitle: string;
   date?: string;
   thumbnail?: string;
@@ -76,8 +74,6 @@ try {
 
         return {
           name,
-          filename: item.filename,
-          path: `/slides/${item.filename}`,
           displayTitle: displayTitle || name,
           date,
           thumbnail: item.thumbnail,
@@ -180,14 +176,6 @@ try {
     margin: 0 0 1rem 0;
     color: #2c3e50;
     font-weight: 700;
-  }
-
-  .description {
-    font-size: 1.1rem;
-    color: #666;
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.6;
   }
 
   .empty-state {
@@ -300,13 +288,6 @@ try {
     font-weight: 500;
     text-transform: uppercase;
     font-size: 0.75rem;
-  }
-
-  .error {
-    color: #e74c3c;
-    font-size: 0.9rem;
-    text-align: center;
-    padding: 1rem;
   }
 
   .back-to-top {

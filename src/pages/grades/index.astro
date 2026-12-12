@@ -543,7 +543,6 @@
       // GPAを計算して表示する関数
       function calculateAndDisplayGPA(data: GradeRecord[]): void {
         let totalGradePoints = 0;
-        let totalCredits = 0;
         let totalGPACredits = 0;
         let totalEarnedCredits = 0;
 
@@ -639,37 +638,18 @@
             Object.values(gradeDistribution);
           window.gradeDistributionChart.update();
         } else {
-          // デバッグ情報を出力
-          console.log("グラフ色情報:", gradeColors);
-          console.log("グラフデータ:", Object.values(gradeDistribution));
-
-          // Create a new chart with fixed colors
+          const labels = Object.keys(gradeDistribution);
+          const colors = labels.map((grade) => gradeColors[grade]);
           window.gradeDistributionChart = new Chart(ctx, {
             type: "bar",
             data: {
-              labels: Object.keys(gradeDistribution),
+              labels,
               datasets: [
                 {
                   label: "成績分布",
                   data: Object.values(gradeDistribution),
-                  backgroundColor: [
-                    "#4285F4", // A+
-                    "#5E97F6", // A
-                    "#33B679", // B
-                    "#F4B400", // C
-                    "#E67C73", // D
-                    "#A2A2A2", // F
-                    "#7986CB", // P
-                  ],
-                  borderColor: [
-                    "#4285F4", // A+
-                    "#5E97F6", // A
-                    "#33B679", // B
-                    "#F4B400", // C
-                    "#E67C73", // D
-                    "#A2A2A2", // F
-                    "#7986CB", // P
-                  ],
+                  backgroundColor: colors,
+                  borderColor: colors,
                   borderWidth: 1,
                 },
               ],

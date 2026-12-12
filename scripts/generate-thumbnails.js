@@ -39,20 +39,12 @@ async function generateThumbnails() {
       const name = filename.replace(".pdf", "");
       const thumbnailPath = path.join(THUMBNAILS_DIR, `${name}.png`);
 
-      // PDFを画像に変換（幅350pxに設定）
       const document = await pdf(pdfPath, { scale: 2.0 });
-
-      let numPages = 0;
-      let firstPageSaved = false;
-
-      // 最初のページのみを保存
-      for await (const image of document) {
-        numPages++;
-        if (!firstPageSaved) {
-          await writeFile(thumbnailPath, image);
-          firstPageSaved = true;
-          console.log(`    サムネイル生成完了 (${numPages}ページ目)`);
-        }
+      const numPages = document.length;
+      try {
+        await writeFile(thumbnailPath, await document.getPage(1));
+      } finally {
+        await document.destroy();
       }
 
       metadata[filename] = {
